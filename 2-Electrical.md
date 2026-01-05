@@ -36,7 +36,6 @@ Details for how to connect the motor will be explained later. For now, we need t
 > [!WARNING]
 > Remember to solder the 40-pin header **FIRST** before anything else!  Otherwise, you may be unable to solder it in properly.
 
-
 <p align="center">
 <img src="image/raven_position.jpeg" width="75%" />
 </p>
