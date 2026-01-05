@@ -28,7 +28,7 @@ Raven also includes 2 qwiic (https://www.sparkfun.com/qwiic) connector to connec
 
 To power these devices LiPo batteries will be provided.
 > [!CAUTION]
-> LiPo batteries are **DANGEROUS**. A tutorial about using LiPo battery will be provided during the first week of class. Do not use the battery until then. In addition, please review [battery guide](Battery.md) before using the robot with a battery. 
+> LiPo batteries are **DANGEROUS**. A tutorial about using LiPo battery will be provided during the first week of class. Do not use the battery until then. In addition, please review [battery guide](4-Battery) before using the robot with a battery. 
 
 ### Softwares
 The Raspberry Pi 5 is already set up with Raspberry Pi OS Trixie. Communication with the Pi will be through the Pi's wireless hotspot or WiFi. More details will be provided in [Raspberry Pi guide].
