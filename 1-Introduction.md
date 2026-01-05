@@ -64,4 +64,4 @@ In the small part organizer:
 MASLAB game differs from year to year. More details about the game will be released during the first week.
 
 ## Next steps
-Now that you are through with the introduction, please proceed to [Raven guide](2-Raven.md) and [Raspberry Pi guide](3-Raspberry_Pi.md) to get started
+Now that you are through with the introduction, please proceed to [Electrical guide](2-Electrical.md) and [Raspberry Pi guide](3-Raspberry-Pi.md) to get started!
