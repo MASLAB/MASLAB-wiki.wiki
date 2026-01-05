@@ -73,7 +73,7 @@ Raven uses an XT30 connector at the right most edge to connect to the battery. I
 </p>
 
 #### Motor terminals
-Raven uses 5 terminal blocks around the bottom edge to connect to motors. Each terminal block is for one motor. Solder at least 2 of these terminals to connect to the kitbot wheel motors. Make sure that the opening points to the edge of the board.
+Raven uses 5 terminal blocks around the bottom edge to connect to motors. Each terminal block is for one motor. Before soldering the terminal blocks, assemble a row of 5 terminal blocks with the provided blocks. Then insert the row into the through holes. Make sure that the opening points to the edge of the board and solder.
 
 <p align="center">
 <img src="image/motor_terminal.png" width="75%" />
