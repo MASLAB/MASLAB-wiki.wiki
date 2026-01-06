@@ -102,5 +102,44 @@ Enter username as `teamX` where X is your team number your team's password.
 <img src="image/rdp_signin.png" width="75%" />
 </p>
 
+### Connecting with VSCode
+[Visual Studio Code](https://code.visualstudio.com/) (VSCode) is a very popular code editor for many languages, including [Python](https://www.python.org/) which runs the [MASLAB library](4-Software#maslab-software-library).
+
+We would recommend using VSCode to interact with the Pi for the majority of your robot software development. You can download the appropriate version at https://code.visualstudio.com. 
+
+VSCode has an extension to remotely connect to the Pi's and open its folders directly on VSCode. The extension is available here: https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh 
+
+Install and follow the [Getting started](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh#getting-started) note with simple SSH host setup. 
+
+### Shutting down
+The Pi is a full computer running a full operating system that needs to stop background processes when shutting down. Therefore, you should [run this command in a shell connected to the Pi](#connecting-over-ssh) to gracefully shut it down.
+
+```shell
+sudo shutdown 0
+```
+
+The `0` in the command indicates that we want to shutdown with 0 wait instead of the default 1 minute wait before shutdown.
+
+Alternatively, you can log in with RDP and use the graphical interface to shutdown.
+
+<p align="center">
+<img src="image/pi_shutdown.png" width="75%" />
+</p>
+
+
 ## Connecting the Pi to MIT Wifi
-After you've successfully connected to your Pi via either SSH or XRDP, you should now connect your Pi to the internet. This can be done either over SSH or XRDP through the desktop. It is recommended to connect to MIT's wifi using the desktop over XRDP. However, this can also be done by using the `raspi-config` tool, navigating to the "System Options" tab, selecting Wireless LAN, and following the prompts.
+After you've successfully connected to your Pi via either SSH or XRDP, you should now connect your Pi to the internet. This can be done either over SSH or XRDP through the desktop. It is recommended to connect to MIT's wifi using the desktop over XRDP.
+
+<p align="center">
+<img src="image/pi_wifi.png" width="75%" />
+</p>
+
+However, this can also be done by using the `raspi-config` tool, navigating to the "System Options" tab, selecting Wireless LAN, and following the prompts.
+
+Once you have connected the Pi to WiFi, your computer should also have access to the Internet through the Pi's [hotspot](#pis-hotspot).
+
+# What's next?
+Congratulations! You have set up and familiarized with the Pi. If you haven't already, please checkout the following how-tos to interact with the electronics, battery, and MASLAB software.
+* [Electrical how-to](2-Electrical)
+* [Software how-to](4-Software)
+* [Battery how-to](5-Battery)

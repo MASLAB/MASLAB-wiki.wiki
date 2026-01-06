@@ -54,7 +54,7 @@ Raven is connected to the Raspberry Pi 5 through the standard Raspberry Pi 40 pi
 2. Make sure the pins are perfectly square with the board and solder the pins. Misaligned pins may not fit on the Pi.
 
 
-#### On button
+#### Power button
 Raven needs a power button to turn on. The connector to this power button is located near top right corner of the `1R0` cube (an inductor). Grab the power button cable, the power button connector, and the power button. Solder the connector, matching the outline on the board. Solder the power button cable to the power button.
 
 <p align="center">
@@ -100,10 +100,11 @@ Raven also have digital IO ports that are connected to the Pi's GPIOs for button
 <img src="image/io_pins.png" width="50%" />
 </p>
 
-### Power button
-The [power button](#power-button) you made previously plugs into the power connector. When the battery is connected, this button turns on the system. To turn off, shut down the Pi with Pi's power button (not Raven power button) or [command](#shutdown-pi).
+### Connecting
+#### Power button connection
+The [power button](#power-button) you made previously plugs into the power connector. When the battery is connected, this button turns on the system. To turn off, check [Raspberry Pi guide](3-Raspberry-Pi#shutting-down).
 
-### Motor connection
+#### Motor connection
 Raven supports up to 5 motors with 5 optional encoders. If using encoder, make sure the the motor is modified according to [Motor](#motor). 
 
 Each motor [terminal block](#motor-terminals) has 2 screw ports for power and ground (GND) for each motor. The left most block is motor 1 and right most block is motor 5.
@@ -124,12 +125,12 @@ To connect the motor power, loosen the screws of a terminal block, insert the po
 > [!IMPORTANT]
 > The order of the power wires determines if the clockwise rotation is forward or reverse. Feel free to experiment and use whichever order makes the most sense for your software. You encoder value count should match the expected motor spin direction. More specifically, when motor is commanded to go forward, the encoder count should go up and vice versa. If it does not, you will need to swap C1 and C2 to match encoder count direction as well.
 
-To connect the motor encoder, plug in the encoder wires to corresponding signal. 
+To connect the motor encoder, plug the connector with the encoder wires directly onto the encoder pins, matching the colors.
 
 > [!TIP]
 > If you are using the wheel motor you modified in [Motor](#motor), you can match the colors into the encoder port of corresponding motor. If you are using other motor, **check the datasheet and match the signals**. They may have slightly different names but they should all have power, ground, and two other signals. Like the motor, reversing the two signal also reverse the encoder count.
 
-### Servo connection
+#### Servo connection
 Raven supports up to 4 servos. Each servo port is made of a column of [black, red, and yellow pins](#servo-pins). The left most servo port is for servo 1 and right most port is for servo 4. From black to yellow (or from top to bottom if you did not use colored header):
 
 <table style="margin: 0px auto;">
@@ -149,7 +150,7 @@ Raven supports up to 4 servos. Each servo port is made of a column of [black, re
 
 To connect the servo, install the servo connector directly onto the servo pins, matching brown to black, red to red, and orange to yellow.
 
-### Digital pins connection
+#### Digital pins connection
 Raven has 5 digital pins that pair with ground pins. Each digital port is made of a row of [your team's favorite colors](#switch-pins) and ground. The right side of the port is all connected to ground. The left side is as followed from top to bottom:
 
 <p align="center">
@@ -164,17 +165,17 @@ Raven has 5 digital pins that pair with ground pins. Each digital port is made o
 
 </p>
 
-### qwiic connection
+#### qwiic connection
 Raven also have 2 qwiic ports to support qwiic devices such as another inertial measurement sensor, color sensor, GPS, and even an LCD. Behind the connectors are connection to the I2C ports of the Raspberry Pi. The left connector is for I2C port 1 and right connector is for I2C port 2. More information about qwiic connection system can be found here: https://www.sparkfun.com/qwiic 
 
-### Battery connection
+#### Battery connection
 Raven uses an XT30 connector to connect to the battery. This is the yellow connector on the right side of the board. It is smaller than the XT60 connector on the battery and requires an adapter.
 
 <p align="center">
 <img src="image/battery_adapter.png" width="50%" />
 </p>
 
-### Pi connection
+#### Pi connection
 Raven is designed as a compact Raspberry Pi HAT (Hardware Attached on Top) board. It meant to be installed directly on top of the Pi 5. To properly secure the board to the Pi, use 4 sets of M2.5 standoffs, 20 mm threaded spacers, and screws. It should look similar to this without the ribbon cable and M2.5 standoffs in place of the bottom screws:
 
 <p align="center">
