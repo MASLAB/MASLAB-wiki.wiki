@@ -34,10 +34,22 @@ In order to get read/write access to your repository from the Pi, you can add a 
 To add a deploy key to your Pi, follow the steps in "Set up deploy keys" in [this guide](https://docs.github.com/en/enterprise-server@3.4/authentication/connecting-to-github-with-ssh/managing-deploy-keys#set-up-deploy-keys). In these instructions, "server" refers to the Pi. Your team repository should have been created for you, and can be found at `github.mit.edu/maslab-2026/team-<number>`.
 
 ## Using Git
+### Configure user
+To ~~blame~~ know who make code changes, Git needs to be configured with a default name and email address to be linked to each commit. To do that, run these command on your computer and replace `<your name>` and `<your email>` appropriately:
+
+```shell
+git config --global user.name "<your name>"
+git config --global user.email "<your email>"
+```
+
+As for the Pi, feel free to use `teamX` and `teamX@teamXpi` for name and email, replacing `X` with your team number.
+
+### Tutorials
 Now that you have Git installed and set up, you can follow these tutorials to try using Git on your own computer.
 
-1. h4rdc0r3 way: https://missing.csail.mit.edu/2019/version-control/ 
-1. Git in VSCode: https://code.visualstudio.com/docs/sourcecontrol/quickstart. For this tutorial, you can clone your team repository at `github.mit.edu/maslab-2026/team-<number>`
+1. Easy way: https://learngitbranching.js.org/. Do "Main -> Introduction Sequence" and "Remote -> Push & Pull -- Git Remotes!"
+1. h4rdc0r3 way: https://missing.csail.mit.edu/2020/version-control/.
+1. Git in VSCode: https://code.visualstudio.com/docs/sourcecontrol/quickstart. For this tutorial, you can clone your team repository at `github.mit.edu/maslab-2026/team-<number>`. In addition, follow up with [branches](https://code.visualstudio.com/docs/sourcecontrol/branches-worktrees#_working-with-branches) and [resolve merge conflicts](https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts).
 
 ## What's next
 Now that Git is set up on your computer and the Pi, make sure your teammates who would want to develop the robot software also has it set up. Then, clone your team's repository to your computer and the Pi and start developing!
