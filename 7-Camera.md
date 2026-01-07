@@ -163,4 +163,4 @@ This makes it difficult to accurately estimate the true object position as image
 To correct the image, a calibration procedure is necessary to find how distorted the camera is and calculate a set of correction values to be applied after. This procedure can be found along with more detailed explanation for camera distortion at https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html
 
 #### Calibration pattern
-You will need a calibration pattern of checkered squares. Here is an example one with 2 x 2 cm squares: [calibration.pdf](file/calibration.pdf). Make sure to apply no scaling to get the correct square size. Once you have a pattern, make sure to tape it down on a surface as flat as possible.
+You will need a calibration pattern of checkered squares. Here is an example one with 2 x 2 cm squares: [calibration.pdf](file/calibration.pdf). When printing, make sure to apply no scaling to get the correct square size. Once you have a pattern, make sure to tape it down on a surface as flat as possible.
