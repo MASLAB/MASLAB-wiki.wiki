@@ -98,14 +98,14 @@ Now that you are able to get frames from the camera, you can do some basic image
 ### Color space
 With image processing, it is important to understand how color is represented. By default, an OpenCV frame is encoded as an (height x width x 3) array. This array contains (height x width) pixels. Each pixel is encoded as an array of 3 values from 0 to 255 of \[blue, red, green\] channels (as opposed to the usual RGB). This is one [color space](https://www.geeksforgeeks.org/python/color-spaces-in-opencv-python/) that OpenCV understands and easy for computer to understand. However, for object recognition based on color shades, it is difficult to compare. 
 
-For example, `rgb(43, 112, 191)` and `rgb(20, 52, 89)` may come from the same object at different lighting angles yet have wildly different RGB values. 
+For example, `bgr(191, 112, 43)` <span style="color:rgb(43, 112, 191); font-size:100px;">&#9724;</span> and `bgr(89, 52, 20)` <span style="color:rgb(20, 52, 89); font-size:100px;">&#9724;</span> may come from the same object at different lighting angles yet have wildly different RGB values. 
 
 A better color space to compare would be [HSV](https://en.wikipedia.org/wiki/HSL_and_HSV). HSV is based on human perception of color and encodes color in 3 values: 
 * H - Hue: color shade as represented in a circle (0-179) 
 * S - Saturation: color vibrancy (0-255)
 * V - Value: color brightness (0-255)
 
-With HSV, the two previous colors become `[150, 198, 191]` (`hsl(212, 62.6%, 46.13%)`) and `[150, 198, 89]` (`hsl(212, 62.6%, 20.91%)`). In this case, the colors only differ by the brightness value as expected.
+With HSV, the two previous colors become `hsv(150, 198, 191)` and `hsv(150, 198, 89)`. In this case, the colors only differ by the brightness value as expected.
 
 To convert from one color-space to another, `cv2.cvtColor()` can be used:
 ```python
