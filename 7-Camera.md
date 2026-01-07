@@ -12,7 +12,12 @@ Now that your robot can move itself, it's time to give it some vision to underst
 [OpenCV](https://opencv.org/) (Open Computer Vision) has been the de-facto software library for doing image processing (at least at MASLAB). 
 
 ### OpenCV for Python installation
-OpenCV for Python is already installed on the Pi. To install it on your computer, run:
+#### On the Pi
+```shell
+sudo apt install -y python3-opencv
+```
+
+#### On your computer
 ```shell
 pip install opencv-python
 ```
