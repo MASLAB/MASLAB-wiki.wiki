@@ -98,7 +98,7 @@ Now that you are able to get frames from the camera, you can do some basic image
 ### Color space
 With image processing, it is important to understand how color is represented. By default, an OpenCV frame is encoded as an (height x width x 3) array. This array contains (height x width) pixels. Each pixel is encoded as an array of 3 values from 0 to 255 of \[blue, red, green\] channels (as opposed to the usual RGB). This is one [color space](https://www.geeksforgeeks.org/python/color-spaces-in-opencv-python/) that OpenCV understands and easy for computer to understand. However, for object recognition based on color shades, it is difficult to compare. 
 
-For example, `bgr(191, 112, 43)` and `bgr(89, 52, 20)` may come from the same object at different lighting angles yet have wildly different RGB values.
+For example, `bgr(191, 112, 43)` to `bgr(89, 52, 20)` may come from the same object at different lighting angles yet have wildly different RGB values.
 
 <p align="center">
 <img src="image/blue_shades.png", width="50%"/>
@@ -120,7 +120,7 @@ hsv_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 With this, `cv2.cvtColor` will convert `frame` to `hsv_frame` from the default BGR to HSV color space as specified by `cv2.COLOR_BGR2HSV`.
 
 > [!NOTE]
-> `cv2.imwrite` and `cv2.imshow` expects BGR by default. Therefore, using it on an HSV frame may result in some very ~artistic~ images.
+> `cv2.imwrite` and `cv2.imshow` expects BGR by default. Therefore, using it on an HSV frame may result in some very \~artistic\~ images.
 
 ### Basic examples
 Here are a few quick examples to get you started:
