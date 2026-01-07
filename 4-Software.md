@@ -111,11 +111,18 @@ raven_board.set_motor_torque_factor(Raven.MotorChannel.CH1, 10) # Let it use up 
 > [!TIP]
 > Check control theory lecture notes to refresh about PID control: https://maslab.mit.edu/2025/lectures
 
+For controlled modes, you will need to provide a current limit for the motor effort. Maximum allowed current is 6.4 amps.
+
+```python
+raven_board.set_motor_max_current(Raven.MotorChannel.CH1, 5) # Set motor current to 5 amps
+```
+
 ##### Position controlled
 In position controlled mode, you get to set the PID value for the controller and a target in encoder counts.
 
 ```Python
 raven_board.set_motor_encoder(Raven.MotorChannel.CH1, 0) # Reset encoder
+raven_board.set_motor_max_current(Raven.MotorChannel.CH1, 5) # Set motor current to 5 amps
 raven_board.set_motor_mode(Raven.MotorChannel.CH1, Raven.MotorMode.POSITION) # Set motor mode to POSITION
 raven_board.set_motor_pid(Raven.MotorChannel.CH1, p_gain = 100, i_gain = 0, d_gain = 0) # Set PID values
 
@@ -128,6 +135,7 @@ In velocity controlled mode, you also get to set PID value and target in encoder
 
 ```Python
 raven_board.set_motor_encoder(Raven.MotorChannel.CH1, 0) # Reset encoder
+raven_board.set_motor_max_current(Raven.MotorChannel.CH1, 5) # Set motor current to 5 amps
 raven_board.set_motor_mode(Raven.MotorChannel.CH1, Raven.MotorMode.VELOCITY) # Set motor mode to POSITION
 raven_board.set_motor_pid(Raven.MotorChannel.CH1, p_gain = 10, i_gain = 0, d_gain = 0) # Set PID values
 
