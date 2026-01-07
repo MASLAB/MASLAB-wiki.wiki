@@ -93,7 +93,7 @@ while True:
 With this code, an OpenCV window will pop up, showing the camera feed in real-time. `cv2.waitKey(1) == ord('q')` tells OpenCV to listen for `q` key press for `1` millisecond. So to quit the loop, press `q` on your keyboard. Closing the window will only make OpenCV pop another window up.
 
 > [!NOTE]
-> For running `cv2.imshow` on the Pi, a graphical window is needed such that [SSH](3-Raspberry-Pi#connecting-over-ssh) remote connection alone will not be able to display from the Pi. Therefore, you may need to test with [RDP](3-Raspberry-Pi#connecting-over-rdp). 
+> For running `cv2.imshow` on the Pi, a graphical window is needed such that [SSH](3-Raspberry-Pi#connecting-over-ssh) remote connection alone will not be able to display from the Pi. Therefore, you will need to test with [RDP](3-Raspberry-Pi#connecting-over-rdp). 
 
 ## Basic image processing
 Now that you are able to get frames from the camera, you can do some basic image processing. 
