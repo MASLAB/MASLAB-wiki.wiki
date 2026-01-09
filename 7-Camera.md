@@ -137,6 +137,32 @@ Here are a few quick examples to get you started:
 1. [Color segmentation](https://github.com/MASLAB/cv-samples/blob/master/color_segmentation.py). From MASLAB 2020 to detect the biggest continuous green object. You may need to adjust the HSV mask correspondingly.
 1. [Object distance detection](https://github.com/MASLAB/opencv-example/tree/master?tab=readme-ov-file). More advanced object distance detection from 2025, following the [lecture slide](https://maslab.mit.edu/2025/files/lecture8-slides.pdf).
 
+### Dilation and Convex Hull
+This year, the objects you'll be manipulating don't have nice solid colors. If you just run color thresholding, you might end up with a bunch of disconnected regions. To get around this, we can run dilation, which basically expands each region to "merge together" regions that are close together. However, this changes the exterior boundaries of the detected region. We therefore might want to run erosion, which shrinks the region boundary. We can do both of these with OpenCV:
+
+```python
+kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (10, 10))
+thresh = cv2.dilate(thresh, kernel, iterations=2)
+thresh = cv2.erode(thresh, kernel, iterations=1)
+```
+
+We should get a result that looks like this:
+
+<p align="center">
+<img width="50%" alt="image" src="https://github.com/user-attachments/assets/d99fcbf5-d8a9-4d64-8741-79efd8aefc39" />
+<br>
+<em>Original thresholding (left), after dilation/erosion (right)</em>
+</p>
+
+This might be good enough for your algorithm! But even with dilation and erosion, we still see some interesting concavities inside the cans. We can get rid of these with contour detection and convex hulling:
+
+```python
+contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+contours = [cv2.convexHull(contour) for contour in contours]
+```
+
+Now, the geometry is better handled. This might help, for example, in heuristics that determine the nearest can.
+
 ## Advanced camera usage
 ### Manual settings
 Laptop webcams and USB webcams are designed for very general usage such that there may be automatic settings such as exposure and white balance. These may be nice to have for changing environments but may trigger randomly and mess up your image and color calibration. Therefore, it may help to manually control these.
