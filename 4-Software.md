@@ -191,7 +191,7 @@ import board
 from adafruit_as726x import AS726x_I2C
 
 i2c = board.I2C()
-sensor = Adafruit_AS726x_I2C(i2c)
+sensor = AS726x_I2C(i2c)
 
 while True:
     # Wait for data to be ready
@@ -284,10 +284,10 @@ VL53L0X
 ```python
 import time
 import board
-import adafruit_vl53l0x
+from adafruit_vl53l0x import VL53L0X
 
 i2c = board.I2C()
-vl53 = adafruit_vl53l0x.VL53L0X(i2c)
+vl53 = VL53L0X(i2c)
 
 while True:
     # Print distance
@@ -299,10 +299,10 @@ VL53L1X
 ```python
 import time
 import board
-import adafruit_vl53l1x
+from adafruit_vl53l1x import VL53L1X
 
 i2c = board.I2C()
-vl53 = adafruit_vl53l1x.VL53L1X(i2c)
+vl53 = VL53L1X(i2c)
 vl53.start_ranging()
 
 while True:
