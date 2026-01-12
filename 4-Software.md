@@ -313,6 +313,10 @@ while True:
         time.sleep(1.0)
 ```
 
+#### Details
+https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/overview
+https://learn.adafruit.com/adafruit-vl53l1x/overview 
+
 ## What's next?
 Now that you have the software and firmware to run Raven. **AFTER** the battery lecture and reviewing the [battery guide](5-Battery). Feel free to power your Pi [with the battery](5-Battery#using-pi-with-battery) and see if you can make your motors and servos move!
 
