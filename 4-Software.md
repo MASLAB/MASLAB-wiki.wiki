@@ -157,6 +157,162 @@ Raven board supports up to [4 servos](2-Electrical#servo-connection). For each s
 raven_board.set_servo_position(Raven.ServoChannel.CH1, -75, min_us=500, max_us=2500)
 ```
 
+## Digital input/output
+For switches/buttons or LED, Raven includes breakout to 5 Pi's [GPIO pins](https://github.com/MASLAB/kitbot-how-to?tab=readme-ov-file#digital-pins-connection). To use the pins, we have preinstalled `gpiozero` on the Pi. The documentation for `gpiozero` can be found here: https://gpiozero.readthedocs.io/en/stable/ 
+
+Here are a couple useful examples:
+1. Button (also limit switch) - https://gpiozero.readthedocs.io/en/stable/api_input.html#button
+1. Light sensor - https://gpiozero.readthedocs.io/en/stable/api_input.html#lightsensor-ldr
+1. LED - https://gpiozero.readthedocs.io/en/stable/api_output.html#led
+
+We also have CircuitPython `digitalio` preinstalled. Here are a few other useful examples:
+1. Break beam - https://learn.adafruit.com/ir-breakbeam-sensors/circuitpython
+1. Ultrasonic distance sensor - https://github.com/adafruit/Adafruit_CircuitPython_HCSR04
+
+## Other sensors
+Raven board also includes [2 qwiic connectors](https://github.com/MASLAB/kitbot-how-to?tab=readme-ov-file#qwiic-connection) to use sensor boards with qwiic connections. For example, [Adafruit's AS7341 color sensor board](https://learn.adafruit.com/adafruit-as7341-10-channel-light-color-sensor-breakout/overview). You can use it with any i2c devices with qwiic connector [breakout cables](https://www.sparkfun.com/flexible-qwiic-cable-breadboard-jumper-4-pin.html). If the board does not come with a qwiic connector but is I2C compatible (has SDA and SCL connection), you can still use it with a qwiic to male header cable or manual wiring (ask staff).
+
+> [!IMPORTANT]
+> The default qwiic connector is the one nearest to the [motor encoder pins](2-Electrical#encoder-pins). It is labeled `I2C1`. Talk to staffs if you need to use the secondary connector near the [servo pins](2-Electrical#servo-pins).
+
+The Pi comes with Adafruit's Circuit Python library preinstalled such that it is compatible with Adafruit's Python libraries for communicating with the sensor board. Here are a few useful sensors that we may stock:
+
+### Adafruit AS7262 color sensor
+This is a powerful color sensor that can sense red, orange, yellow, green, blue, and violet. It also has a built in LED to make color sensing more consistent. This can be useful to verify color of a game piece at the robot's intake or where the camera cannot see. 
+
+#### Installation
+```shell
+sudo pip3 install adafruit-circuitpython-as726x --break-system-packages
+```
+
+#### Usage
+```python
+import board
+from adafruit_as726x import AS726x_I2C
+
+i2c = board.I2C()
+sensor = Adafruit_AS726x_I2C(i2c)
+
+while True:
+    # Wait for data to be ready
+    while not sensor.data_ready:
+        time.sleep(0.1)
+
+    # Print red value
+    print("\n")
+    print(f"Red: {sensor.red}")
+
+    time.sleep(1)
+```
+
+#### Details
+https://learn.adafruit.com/adafruit-as7262-6-channel-visible-light-sensor/overview
+
+### Adafruit BNO085 IMU
+[IMUs](https://en.wikipedia.org/wiki/Inertial_measurement_unit) are important to estimate how fast your robot is moving and rotating. Typical IMU measures the linear acceleration using an accelerometer and rotational velocity using a gyroscope. This is very useful for figuring where your robot is heading for accurate turning and straight driving manuever. The Adafruit BNO085 is special as it can gives you the orientation of the sensor without you having to manually integrate the rotational velocity. The BNO085 provides the orientation using [quaternion](https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation), an angle representation that is useful for graphics and robotics but less intuitive. This can be converted to Euler rotation (roll, pitch, and yaw).
+
+#### Installation
+```shell
+sudo pip3 install adafruit-circuitpython-bno08x --break-system-packages
+```
+
+#### Usage
+```python
+import time
+import board
+import busio
+import adafruit_bno08x
+from adafruit_bno08x.i2c import BNO08X_I2C
+
+i2c = busio.I2C(board.SCL, board.SDA, frequency=800000)
+bno = BNO08X_I2C(i2c)
+
+from adafruit_bno08x import BNO_REPORT_ROTATION_VECTOR
+
+bno.enable_feature(BNO_REPORT_ROTATION_VECTOR) # Enable rotation vector
+
+# Calculate yaw from quaternion
+def find_heading(dqw, dqx, dqy, dqz):
+    norm = sqrt(dqw * dqw + dqx * dqx + dqy * dqy + dqz * dqz)
+    dqw = dqw / norm
+    dqx = dqx / norm
+    dqy = dqy / norm
+    dqz = dqz / norm
+
+    ysqr = dqy * dqy
+
+    t3 = +2.0 * (dqw * dqz + dqx * dqy)
+    t4 = +1.0 - 2.0 * (ysqr + dqz * dqz)
+    yaw_raw = atan2(t3, t4)
+    yaw = yaw_raw * 180.0 / pi
+    if yaw > 0:
+        yaw = 360 - yaw
+    else:
+        yaw = abs(yaw)
+    return yaw  # heading in 360 clockwise
+
+
+while True:
+    # Print heading (yaw) with quaternion rotation vector
+    quat_i, quat_j, quat_k, quat_real = bno.quaternion
+    heading = find_heading(quat_real, quat_i, quat_j, quat_k)
+    print("Heading:", heading) 
+
+    print("")
+    time.sleep(0.1)
+```
+
+#### Details
+https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/overview
+
+### VL53L0X / VL53L1X distance sensor
+We may also stock some Time of Flight ([ToF](https://en.wikipedia.org/wiki/Time_of_flight)) sensors that send out a beams of light and measure the time it takes to bounce back to sense distance. This can be very useful to sense objects near the robot once the object goes out of the camera's field of view. We may have these sensors from Adafruit with qwiic connector, or from Pololu with header pins. Adafruit's library can be used for both of these. 
+
+#### Installation
+VL53L0X
+```shell
+sudo pip3 install adafruit-circuitpython-vl53l0x --break-system-packages
+```
+
+VL53L1X
+```shell
+sudo pip3 install adafruit-circuitpython-vl53l1x --break-system-packages
+```
+
+#### Usage
+VL53L0X
+```python
+import time
+import board
+import adafruit_vl53l0x
+
+i2c = board.I2C()
+vl53 = adafruit_vl53l0x.VL53L0X(i2c)
+
+while True:
+    # Print distance
+    print(f"Range: {vl53.range}mm")
+    time.sleep(1.0)
+```
+
+VL53L1X
+```python
+import time
+import board
+import adafruit_vl53l1x
+
+i2c = board.I2C()
+vl53 = adafruit_vl53l1x.VL53L1X(i2c)
+vl53.start_ranging()
+
+while True:
+    # Print distance
+    if vl53.data_ready:
+        print(f"Distance: {vl53.distance} cm")
+        vl53.clear_interrupt()
+        time.sleep(1.0)
+```
+
 ## What's next?
 Now that you have the software and firmware to run Raven. **AFTER** the battery lecture and reviewing the [battery guide](5-Battery). Feel free to power your Pi [with the battery](5-Battery#using-pi-with-battery) and see if you can make your motors and servos move!
 
