@@ -135,6 +135,12 @@ Here is a general list of steps for charging the batteries. For more information
 > 4. Do not leave it unattended while charging.
 
 ## Use
+> [!CAUTION]
+> **_DO NOT USE THE BATTERY WITHOUT THE RAVEN BOARD, THE SWITCH CABLE, AND THE BATTERY MONITOR_**  
+> **_DO NOT USE THE BATTERY WITHOUT THE RAVEN BOARD, THE SWITCH CABLE, AND THE BATTERY MONITOR_**  
+> **_DO NOT USE THE BATTERY WITHOUT THE RAVEN BOARD, THE SWITCH CABLE, AND THE BATTERY MONITOR_**  
+> For testing things without the battery, ask the staffs and we can help you use the bench power supplies to test.
+
 Again, [inspect](#inspection) the battery before use. Then make sure to use the following components.
 
 ### Low voltage monitor
