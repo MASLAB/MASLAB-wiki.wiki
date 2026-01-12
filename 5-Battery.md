@@ -26,10 +26,16 @@ The LiPo battery for the Pi is a LiPo battery with 3 cells connected in series (
 </p>
 
 ### LiPo charger
-The charger included is a LiPo balancing lead charger. It charges and monitor individual battery cell's voltage through the balancing lead to make sure no cell exceeds the rated voltage of LiPo battery (4.2V). The charger is designed to charge at up to 2000mA per cell and supports 2 or 3 cells battery. It does **NOT** support charging **2 batteries at the same time**. Read the manufacturer's manual for more information.
+<!-- The charger included is a LiPo balancing lead charger. It charges and monitor individual battery cell's voltage through the balancing lead to make sure no cell exceeds the rated voltage of LiPo battery (4.2V). The charger is designed to charge at up to 2000mA per cell and supports 2 or 3 cells battery. It does **NOT** support charging **2 batteries at the same time**. Read the manufacturer's manual for more information.
 
 <p align="center">
 <img src="image/charger.jpg" width="50%" />
+</p> -->
+
+The charger included is a multipurpose battery charger. It can charge and discharge multiple types of battery and monitor individual cell voltages for safe operation. There will be presets for charging and discharging your particular battery.
+
+<p align="center">
+<img src="image/battery_charger.png" width="50%" />
 </p>
 
 ### LiPo safety bag
@@ -108,31 +114,61 @@ Here is a general list of steps for storing batteries. For more information, che
 3. Place the bag in a dry area at room temperature and away from flammable objects.
 
 > [!IMPORTANT]
-> LiPo battery performance degrades when left at fully charged or fully depleted for too long. For storing LiPo battery over long period of time (longer than a week), make sure the cell voltages are around 3.8V. Read the battery manufacturer's safety notes for more information.
+> LiPo battery performance degrades when left at fully charged or fully depleted for too long. For storing LiPo battery over long period of time (longer than a week), make sure the cell voltages are around 3.8 V. Read the battery manufacturer's safety notes for more information.
 
 > [!TIP]
 > With degrading performance at higher voltage, it is recommended to **NOT** charge the battery if you do not plan to use it immediately after. Exception to this is when the battery voltage is too low.
 
-## Charge
-
-Here is a general list of steps for charging the batteries. For more information, check the charger manufacturer's manual.
+### Storage discharge
+The battery charger also support charge/discharge to safe LiPo voltage (3.8 V per cell). To do this:
 
 1. [Inspect.](#inspection)
-2. Plug the charger into the wall outlet.
-3. Plug the battery balancing lead into `3 CELL` slot of the charger. The plug only goes in one way (see picture).
-4. Wait for the charger LED to turn from red 🔴 to blue 🔵. 
-5. **Do not leave the battery unattended while charging. Any battery charging without a team member nearby will be confiscated.** 
+1. Plug the charger into the wall outlet.
+1. Plug the battery balancing lead into the monitor slot like the battery monitor and the power lead into the power slot.
+    <p align="center">
+    <img src="image/charge_connection.png" width="50%" />
+    </p>
+1. Press the middle button to list profiles.
+1. Select profile 2 for storage.
+    <p align="center">
+    <img src="image/storage_profile.png" width="50%"/>
+    </p>
+1. **Do not leave the battery unattended while discharging. Any battery charging without a team member nearby will be confiscated.** 
 
-<p align="center">
+## Charge
+
+Here is a general list of steps for charging the batteries. For more information, check the included manufacturer's manual.
+
+<!-- 1. [Inspect.](#inspection)
+1. Plug the charger into the wall outlet.
+1. Plug the battery balancing lead into `3 CELL` slot of the charger. The plug only goes in one way (see picture).
+1. Wait for the charger LED to turn from red 🔴 to blue 🔵. 
+1. **Do not leave the battery unattended while charging. Any battery charging without a team member nearby will be confiscated.**  -->
+
+<!-- <p align="center">
 <img src="image/charger_connect.jpg" width="75%" />
-</p>
+</p> -->
 
-> [!CAUTION]
+<!-- > [!CAUTION]
 > This LiPo charger is simple. Too simple for charging EVERY kind of battery. It can destroy the batteries, itself, and burn down your place if misused. Therefore, here is a list of DO-NOTs:
 > 1. Do not use it for any battery that is not LiPo. 
 > 2. Do not use it to charge two batteries at the same time.
 > 3. Do not use it to charge battery with lower than 2000mAh.
-> 4. Do not leave it unattended while charging.
+> 4. Do not leave it unattended while charging. -->
+
+1. [Inspect.](#inspection)
+1. Plug the charger into the wall outlet.
+1. Plug the battery balancing lead into the monitor slot like the battery monitor and the power lead into the power slot.
+    <p align="center">
+    <img src="image/charge_connection.png" width="50%" />
+    </p>
+1. Press the middle button to list profiles.
+1. Select profile 1 for charging.
+    <p align="center">
+    <img src="image/charge_profile.png" width="50%"/>
+    </p>
+1. **Do not leave the battery unattended while charging. Any battery charging without a team member nearby will be confiscated.** 
+
 
 ## Use
 > [!CAUTION]
