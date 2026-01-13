@@ -179,6 +179,15 @@ cap.set(cv2.CAP_PROP_AUTO_WB, 0.0) # Disable auto white balance
 cap.set(cv2.CAP_PROP_WB_TEMPERATURE, 4200) # Set white balance temperature to 4200K
 ```
 
+#### Higher resolution
+By default, OpenCV will capture video at 640x480 resolution. This should be okay and fast for most applications. However, if you want to trade speed for accuracy, you can up the resolution with:
+```python
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1920)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 1080)
+cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
+```
+This requests the camera to run at the maximum 1920x1080 resolution with compressed motion JPG data for faster read.
+
 #### Other props
 Along with exposure and white balance, there are other properties that you may want to explore. They can be found here: https://docs.opencv.org/4.x/d4/d15/group__videoio__flags__base.html#ggaeb8dd9c89c10a5c63c139bf7c4f5704da5c790a640b290f73fcd279e8bbaf0f13
 
