@@ -238,7 +238,8 @@ def mouse_event_listener(event, u, v, flags, param):
     frame = param
     # For left mouse click
     if event == cv2.EVENT_LBUTTONDOWN:
-        print(f"u: {u}, v: {v}")  # Print clicked coordinate
+        # Print clicked coordinate
+        print(f"{mouse_event_listener.count} - u: {u}, v: {v}")
         cv2.circle(frame, (u, v), 10, (0, 0, 255), 2)  # Draw red circle
         # Print point order
         cv2.putText(
@@ -279,13 +280,13 @@ This script will take a picture from the camera and show it. When you click on a
 </p>
 
 ```shell
-u: 113, v: 305
-u: 241, v: 274
-u: 487, v: 183
-u: 111, v: 166
-u: 411, v: 247
-u: 554, v: 303
-u: 296, v: 167
+0 - u: 113, v: 305
+1 - u: 241, v: 274
+2 - u: 487, v: 183
+3 - u: 111, v: 166
+4 - u: 411, v: 247
+5 - u: 554, v: 303
+6 - u: 296, v: 167
 ```
 
 For reference, the image coordinate system is as followed:
