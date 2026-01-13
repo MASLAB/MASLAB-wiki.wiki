@@ -326,7 +326,7 @@ PTS_GROUND_PLANE = [
 ]
 
 # TODO: Change to your appropriate camera
-cap = cv2.VideoCapture(1, cv2.CAP_DSHOW)
+cap = cv2.VideoCapture(0)
 
 # Take a picture and show frame
 ret = False
