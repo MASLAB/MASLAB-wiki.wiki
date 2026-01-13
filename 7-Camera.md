@@ -199,12 +199,12 @@ To correct the image, a calibration procedure is necessary to find how distorted
 #### Calibration pattern
 You will need a calibration pattern of checkered squares. Here is an example one with 2 x 2 cm squares: [calibration.pdf](file/calibration.pdf). When printing, make sure to apply no scaling to get the correct square size. Once you have a pattern, make sure to tape it down on a surface as flat as possible.
 
-## Homography
-we can use some transformation to figure out how far away is an object in the picture just from their pixel location. This technique is called [homography](https://en.wikipedia.org/wiki/Homography_%28computer_vision%29). With a well calibrated camera, we can figure out the transformation and get a good estimate of the location of cans and goals on the image.
+### Homography
+We can use some transformation to figure out how far away is an object in the picture just from their pixel location. This technique is called [homography](https://en.wikipedia.org/wiki/Homography_%28computer_vision%29). With a well calibrated camera, we can figure out the transformation and get a good estimate of the location of cans and goals on the image.
 
 The following examples were adapted from a section of MIT Robotics: Science and Systems course on visual servoing: https://github.com/mit-rss/visual_servoing 
 
-### Data collection
+#### Data collection
 To get the transformation, we need to collect some points (at least 3, as many as you want for higher accuracy). We can use either the Pi or the computer to get the data.
 
 First, make sure that the camera is fixed to the robot and will not tilt around later because the data we will collect is specific to the camera location and orientation. Don't just tape it! ~~like your lazy MASLAB TA~~. Also make sure the camera is mounted somewhere high and tilted down to look at the floor.
@@ -293,7 +293,7 @@ For reference, the image coordinate system is as followed:
 <img src="image/image_coordinate.svg" width="50%" />
 </p>
 
-### Homography calculation
+#### Homography calculation
 Now that we have the data, let's use it to calculate a homography matrix and estimate real-world coordinates from image.
 
 ```python
