@@ -16,7 +16,7 @@ Here is a base class to get you started. Your task is to update the `TODO` to es
 > [!NOTE]
 > Keep in mind that your estimate changes (particularly in x and y) should be on the world frame:
 > <p align="center">
-> <img src="image/robot_frame.svg" width="100%" />
+> <img src="image/robot_frame.svg" width="75%" />
 > </p>
 
 > [!TIP]
