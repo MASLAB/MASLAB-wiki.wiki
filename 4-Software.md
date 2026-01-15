@@ -325,12 +325,23 @@ Initialize Streamer as follows:
 from streamer import Streamer
 s = Streamer()
 ```
-This should start a web server. Navigate to the address that it displays to see the web interface. Right now, it should be blank. The following functions are used to display data:
+This should start a web server. It should print out something like this:
+```
+!! MASLAB streamer is running !!
+ * Serving Flask app 'streamer.server'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.31.141.10:5000
+Press CTRL+C to quit
+```
+Navigate to the address that it displays (in the above case, http://10.31.141.10:5000) to see the web interface. Right now, it should be blank. The following functions are used to display data:
 - `s.set_data(data: Dict)`: write any kind of text data as key-value pairs.
 - `s.set_img(img: cv2.Mat)`: display an OpenCV image.
 - `s.set_odometry(odom: Dict)`: draw odometry data. This accepts a dictionary of the form `{"x": float, "y": float, "theta": float, "circles": list[Dict], lines: list[Dict]}`.
   - The first three parameters describe the current estimated position and heading of the robot.
-  - The `circles` argument allows for rendering of circles, for example to render the estimated can positions. Each entry in `circles` must be of the form `{"x": float, "y": float, "c": str}` where `x` and `y` are the position and `c` is the color.
+  - The `circles` argument allows for rendering of circles, for example to render the estimated can positions. Each entry in `circles` must be of the form `{"x": float, "y": float, "c": str}` where `x` and `y` are the position and `c` is the color. Any [color that HTML recognizes](https://en.wikipedia.org/wiki/Web_colors) can be used.
   - The `lines` argument allows for rendering of lines. Each entry must be of the form `{"x1": float, "y1": float, "x2": float, "y2": float, "c": str}`.
 
 Here is a minimal example:
