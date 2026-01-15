@@ -317,6 +317,72 @@ while True:
 https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout/overview
 https://learn.adafruit.com/adafruit-vl53l1x/overview 
 
+## Telemetry
+It's often nice to be able to quickly read telemetry from the robot, either for debugging or monitoring purposes. The MASLAB library ships with a small module called `streamer` that exposes a web streaming service, allowing you to visualize simple telemetry data, computer vision outputs, and robot odometry without an RDP connection.
+
+Initialize Streamer as follows:
+```python
+from streamer import Streamer
+s = Streamer()
+```
+This should start a web server. Navigate to the address that it displays to see the web interface. Right now, it should be blank. The following functions are used to display data:
+- `s.set_data(data: Dict)`: write any kind of text data as key-value pairs.
+- `s.set_img(img: cv2.Mat)`: display an OpenCV image.
+- `s.set_odometry(odom: Dict)`: draw odometry data. This accepts a dictionary of the form `{"x": float, "y": float, "theta": float, "circles": list[Dict], lines: list[Dict]}`.
+  - The first three parameters describe the current estimated position and heading of the robot.
+  - The `circles` argument allows for rendering of circles, for example to render the estimated can positions. Each entry in `circles` must be of the form `{"x": float, "y": float, "c": str}` where `x` and `y` are the position and `c` is the color.
+  - The `lines` argument allows for rendering of lines. Each entry must be of the form `{"x1": float, "y1": float, "x2": float, "y2": float, "c": str}`.
+
+Here is a minimal example:
+```python
+from streamer import Streamer
+import time
+import cv2
+import random
+import math
+
+stream = Streamer()
+
+pos = [0, 0, random.uniform(0, 360)] # x, y, theta
+
+# display an image
+stream.set_img(cv2.imread("test.jpg"))
+
+# continuously update data and odometry
+curr_data = {}
+while True:
+    pos[0] += math.cos(math.radians(pos[2])) * 0.2
+    pos[1] += math.sin(math.radians(pos[2])) * 0.2
+    pos[2] += random.uniform(-5, 5)
+    odom = {
+        "x": pos[0],
+        "y": pos[1],
+        "theta": pos[2],
+        "circles": [
+            {"x": 40, "y": 20, "c": "red"},
+            {"x": 130, "y": -40, "c": "green"},
+            {"x": 40, "y": 100, "c": "blue"},
+        ],
+        "lines": [
+            {"x1": 0, "y1": 0, "x2": 100, "y2": 0, "c": "red"},
+        ],
+    }
+    curr_data["timestamp"] = time.time()
+    curr_data["random_value"] = random.random()
+    curr_data["odometry"] = odom
+
+    # stream data and odometry
+    stream.set_data(curr_data)
+    stream.set_odometry(odom)
+
+    time.sleep(0.05)
+```
+
+The interface should look something like this:
+<p align=center>
+<img width="50%" alt="streamer interface" src="https://github.com/user-attachments/assets/8f67a6ca-5af2-4c6c-a12a-0bd8745ab613" />
+</p>
+
 ## What's next?
 Now that you have the software and firmware to run Raven. **AFTER** the battery lecture and reviewing the [battery guide](5-Battery). Feel free to power your Pi [with the battery](5-Battery#using-pi-with-battery) and see if you can make your motors and servos move!
 
