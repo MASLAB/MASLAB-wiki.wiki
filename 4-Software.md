@@ -339,14 +339,13 @@ Press CTRL+C to quit
 Navigate to the address that it displays (in the above case, http://10.31.141.10:5000) to see the web interface. Right now, it should be blank. The following functions are used to display data:
 - `s.set_data(data: Dict)`: write any kind of text data as key-value pairs.
 - `s.set_img(img: cv2.Mat)`: display an OpenCV image.
-- `s.set_odometry(odom: Dict)`: draw odometry data. This accepts a dictionary of the form `{"x": float, "y": float, "theta": float, "circles": list[Dict], lines: list[Dict]}`.
-  - The first three parameters describe the current estimated position and heading of the robot.
-  - The `circles` argument allows for rendering of circles, for example to render the estimated can positions. Each entry in `circles` must be of the form `{"x": float, "y": float, "c": str}` where `x` and `y` are the position and `c` is the color. Any [color that HTML recognizes](https://en.wikipedia.org/wiki/Web_colors) can be used.
-  - The `lines` argument allows for rendering of lines. Each entry must be of the form `{"x1": float, "y1": float, "x2": float, "y2": float, "c": str}`.
+- `s.update_odom_state(x: float, y: float, theta: float)`: set the current estimated robot position and heading (in radians).
+- `s.update_circles(circles: List[Tuple(float, float, str)])`: Render circles, for example the can positions. Each entry must be of the form `(x, y, c)` where `x` and `y` are the position and `c` is the color. Any [color that HTML recognizes](https://en.wikipedia.org/wiki/Web_colors) can be used.
+- `s.update_lines(lines: List[Tuple(float, float, float, float, str])`: Render lines. Each entry must be of the form `(x1, y1, x2, y2, c)`.
 
 Here is a minimal example:
 ```python
-from streamer import Streamer
+from server import Streamer
 import time
 import cv2
 import random
@@ -354,7 +353,7 @@ import math
 
 stream = Streamer()
 
-pos = [0, 0, random.uniform(0, 360)] # x, y, theta
+pos = [0, 0, random.uniform(0, 2*math.pi)]  # x, y, theta
 
 # display an image
 stream.set_img(cv2.imread("test.jpg"))
@@ -362,36 +361,32 @@ stream.set_img(cv2.imread("test.jpg"))
 # continuously update data and odometry
 curr_data = {}
 while True:
-    pos[0] += math.cos(math.radians(pos[2])) * 0.2
-    pos[1] += math.sin(math.radians(pos[2])) * 0.2
-    pos[2] += random.uniform(-5, 5)
-    odom = {
-        "x": pos[0],
-        "y": pos[1],
-        "theta": pos[2],
-        "circles": [
-            {"x": 40, "y": 20, "c": "red"},
-            {"x": 130, "y": -40, "c": "green"},
-            {"x": 40, "y": 100, "c": "blue"},
-        ],
-        "lines": [
-            {"x1": 0, "y1": 0, "x2": 100, "y2": 0, "c": "red"},
-        ],
-    }
+    pos[0] += math.cos(pos[2]) * 0.01
+    pos[1] += math.sin(pos[2]) * 0.01
+    pos[2] += random.uniform(-0.2, 0.2)
     curr_data["timestamp"] = time.time()
     curr_data["random_value"] = random.random()
-    curr_data["odometry"] = odom
 
     # stream data and odometry
     stream.set_data(curr_data)
-    stream.set_odometry(odom)
-
+    stream.update_odom_state(pos[0], pos[1], pos[2])
+    stream.update_circles(
+        [
+            (0.40, 0.20, "red"),
+            (0.13, -0.40, "green"),
+        ]
+    )
+    stream.update_lines(
+        [
+            (0, 0, 0.75, 0.75, "blue"),
+        ]
+    )
     time.sleep(0.05)
 ```
 
 The interface should look something like this:
 <p align=center>
-<img width="50%" alt="streamer interface" src="https://github.com/user-attachments/assets/8f67a6ca-5af2-4c6c-a12a-0bd8745ab613" />
+<img width="50%" alt="streamer interface" src="https://github.com/user-attachments/assets/ab576a9f-2ecd-4364-914d-a9eff4437d88" />
 </p>
 
 ## What's next?
