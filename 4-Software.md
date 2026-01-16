@@ -336,7 +336,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
  * Running on http://10.31.141.10:5000
 Press CTRL+C to quit
 ```
-Navigate to the address that it displays (in the above case, http://10.31.141.10:5000) to see the web interface. Right now, it should be blank. The following functions are used to display data:
+Navigate to `team<X>pi.local:5000` (where <X> is your team number) to see the web interface. Right now, it should be blank. The following functions are used to display data:
 - `s.set_data(data: Dict)`: write any kind of text data as key-value pairs.
 - `s.set_img(img: cv2.Mat)`: display an OpenCV image.
 - `s.update_odom_state(x: float, y: float, theta: float)`: set the current estimated robot position and heading (in radians).
