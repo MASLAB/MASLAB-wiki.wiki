@@ -503,3 +503,22 @@ x: 9.063606157653815, y: -3.9984504855440397
 ```
 
 For reference, this example simply used the calibration squares as a unit of measurement. Your real-world points should be based on whichever unit system you plan to use and hopefully it is metric. 
+
+### Multiple camera
+If you want to use multiple USB cameras, run this on the Pi to map the USB camera to the USB ports:
+
+```shell
+sudo touch /etc/udev/rules.d/01-camera.rules
+
+echo '
+SUBSYSTEM=="video4linux", SUBSYSTEMS=="usb", ATTR{index}=="0", ENV{device_type}="usbCamera"
+ENV{device_type}=="usbCamera", KERNELS=="3-1", SYMLINK+="videobluetop"
+ENV{device_type}=="usbCamera", KERNELS=="1-1", SYMLINK+="videobluebot"
+ENV{device_type}=="usbCamera", KERNELS=="1-2", SYMLINK+="videoblacktop"
+ENV{device_type}=="usbCamera", KERNELS=="3-2", SYMLINK+="videoblackbot"
+' | sudo tee /etc/udev/rules.d/01-camera.rules
+
+sudo udevadm control --reload
+```
+
+This will map the USB camera to `/dev/videobluetop`, `/dev/videoblacktop`, etc. depending on which USB port the camera is plugged into. Then, you can use `cv2.VideoCapture("/dev/videobluetop")` to use the camera plugged into the top blue USB port.
