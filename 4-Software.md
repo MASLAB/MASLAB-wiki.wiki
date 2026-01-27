@@ -191,16 +191,55 @@ import board
 from adafruit_as726x import AS726x_I2C
 
 i2c = board.I2C()
-sensor = AS726x_I2C(i2c)
+as726x = AS726x_I2C(i2c)
 
 while True:
     # Wait for data to be ready
-    while not sensor.data_ready:
+    while not as726x.data_ready:
         time.sleep(0.1)
 
     # Print red value
     print("\n")
-    print(f"Red: {sensor.red}")
+    print(f"Red: {as726x.red}")
+
+    time.sleep(1)
+```
+
+### Adafruit APDS9960 color sensor
+This is another powerful color sensor that can also function as a proximity and gesture sensor.
+
+#### Installation
+```shell
+sudo pip3 install adafruit-circuitpython-apds9960 --break-system-packages
+```
+
+#### Usage
+```python
+import board
+import adafruit_apds9960.apds9960
+
+i2c = board.I2C()
+adps = adafruit_apds9960.apds9960.APDS9960(i2c)
+adps.enable_gesture = True
+adps.enable_proximity = True
+adps.enable_color = True
+
+while True:
+    '''
+    0 = No gesture detected
+    1 = Up gesture detected
+    2 = Down gesture detected
+    3 = Left gesture detected
+    4 = Right gesture detected
+    '''
+    print(f"Gesture: {adps.gesture()}")
+
+    # Proximity to determine if something is close
+    print(f"Proximity: {adps.proximity()}")
+
+    # 0 to 65535
+    r, g, b, c = adps.color_data
+    print(f"Red: {r}, Green: {g}, Blue: {b}, Clear: {c}")
 
     time.sleep(1)
 ```
