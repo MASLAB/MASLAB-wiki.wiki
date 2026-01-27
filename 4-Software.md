@@ -384,7 +384,7 @@ Navigate to `team<X>pi.local:5000` (where <X> is your team number) to see the we
 
 Here is a minimal example:
 ```python
-from server import Streamer
+from streamer import Streamer
 import time
 import cv2
 import random
